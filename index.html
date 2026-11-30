@@ -4,178 +4,586 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Staff Links Portal</title>
+
+<title>¡Hola! Spanish Learning Hub</title>
 
 <style>
+:root {
+  --navy: #174c75;
+  --blue: #2879a8;
+  --orange: #f28c45;
+  --yellow: #ffd166;
+  --green: #65ad75;
+  --cream: #fff8ed;
+  --ink: #29384a;
+  --muted: #697789;
+  --white: #ffffff;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fa;
-  color: #263449;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
 }
 
-header {
-  background: #17365d;
+.hero {
+  background: linear-gradient(130deg, #174c75, #2879a8);
   color: white;
-  padding: 35px 20px;
+  padding: 45px 20px;
   text-align: center;
 }
 
-header h1 {
-  margin: 0 0 10px;
+.hero h1 {
+  font-size: clamp(28px, 5vw, 43px);
+  margin: 0 0 12px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 650px;
+}
+
+.hero .welcome {
+  color: var(--yellow);
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
 .container {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 0 20px;
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px;
 }
 
-.search {
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 16px;
+.intro {
+  text-align: center;
   margin-bottom: 30px;
 }
 
-h2 {
-  margin-top: 30px;
-  color: #17365d;
+.intro h2 {
+  color: var(--navy);
+  font-size: 27px;
 }
 
-.links {
+.intro p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.grade-grid {
   display: grid;
   grid-template-columns:
-    repeat(auto-fit, minmax(200px, 1fr));
-  gap: 18px;
+    repeat(auto-fit, minmax(115px, 1fr));
+  gap: 12px;
+  margin-bottom: 35px;
 }
 
-.card {
-  display: block;
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: #263449;
-  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+.grade-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 18px 10px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
   transition: .2s;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+.grade-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
 }
 
-.card span {
-  font-size: 30px;
+.grade-btn.active {
+  outline: 4px solid #29384a;
+  outline-offset: 2px;
 }
 
-.card h3 {
-  margin-bottom: 5px;
-  color: #17365d;
+.pk { background: #e76f51; }
+.k { background: #e9a23b; }
+.g1 { background: #42a5a5; }
+.g2 { background: #7c83d5; }
+.g3 { background: #e76f9a; }
+.g4 { background: #56a66a; }
+.g5 { background: #3286b8; }
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
 }
 
-.card p {
-  color: #68778a;
-  margin-bottom: 0;
+.toolbar input,
+.toolbar select {
+  padding: 14px;
+  border: 1px solid #d9dee5;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.toolbar select {
+  min-width: 180px;
+}
+
+.section-title {
+  color: var(--navy);
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+.grade-description {
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.lesson-card {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+  border-top: 5px solid var(--orange);
+}
+
+.lesson-card h3 {
+  color: var(--navy);
+  margin: 10px 0;
+}
+
+.lesson-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.lesson-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--blue);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.lesson-card a:hover {
+  text-decoration: underline;
+}
+
+.category {
+  display: inline-block;
+  background: #fff0d8;
+  color: #87521f;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  background: white;
+  border-radius: 14px;
+  color: var(--muted);
+  grid-column: 1 / -1;
+  line-height: 1.7;
+}
+
+.empty .emoji {
+  font-size: 40px;
+}
+
+.family {
+  margin-top: 55px;
+  padding: 30px;
+  border-radius: 16px;
+  background: #e5f3e7;
+  text-align: center;
+}
+
+.family h2 {
+  color: #286b3b;
+}
+
+.family p {
+  line-height: 1.7;
+  color: #45634c;
+}
+
+.family a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 footer {
+  background: var(--navy);
+  color: white;
   text-align: center;
   padding: 25px;
-  color: #777;
+  margin-top: 40px;
+  line-height: 1.7;
+}
+
+footer a {
+  color: var(--yellow);
+}
+
+@media(max-width:600px) {
+  .hero {
+    padding: 35px 16px;
+  }
+
+  .container {
+    padding: 25px 15px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>Staff Links Portal</h1>
-  <p>Your one-stop destination for staff resources</p>
+<header class="hero">
+  <div class="welcome">¡HOLA! ¡BIENVENIDOS!</div>
+
+  <h1>Spanish Learning Hub</h1>
+
+  <p>
+    Welcome to our Spanish classroom!
+    Explore lessons, discover new words,
+    practice your Spanish, and have fun learning!
+  </p>
 </header>
 
-<div class="container">
+<main class="container">
 
-  <input
-    type="text"
-    id="search"
-    class="search"
-    placeholder="Search staff links..."
-    onkeyup="searchLinks()"
-  >
+  <section class="intro">
+    <h2>¡Vamos a aprender español!</h2>
 
-  <h2>Human Resources</h2>
-  <div class="links">
+    <p>
+      Choose your grade level below to explore
+      Spanish lessons, classroom activities,
+      vocabulary, and learning resources.
+    </p>
+  </section>
 
-    <a class="card" href="https://www.google.com">
-      <span>👥</span>
-      <h3>Employee Portal</h3>
-      <p>Employee information and resources</p>
-    </a>
+  <!-- GRADE LEVEL BUTTONS -->
 
-    <a class="card" href="https://www.google.com">
-      <span>📅</span>
-      <h3>Time & Attendance</h3>
-      <p>Clock in and manage schedules</p>
-    </a>
+  <nav class="grade-grid" aria-label="Choose a grade">
 
-    <a class="card" href="https://www.google.com">
-      <span>💰</span>
-      <h3>Payroll</h3>
-      <p>Pay statements and tax information</p>
-    </a>
+    <button class="grade-btn pk active"
+      onclick="selectGrade('PK',this)">🌈 PK</button>
+
+    <button class="grade-btn k"
+      onclick="selectGrade('K',this)">⭐ Kindergarten</button>
+
+    <button class="grade-btn g1"
+      onclick="selectGrade('1st',this)">🎨 1st Grade</button>
+
+    <button class="grade-btn g2"
+      onclick="selectGrade('2nd',this)">🎵 2nd Grade</button>
+
+    <button class="grade-btn g3"
+      onclick="selectGrade('3rd',this)">📚 3rd Grade</button>
+
+    <button class="grade-btn g4"
+      onclick="selectGrade('4th',this)">🌎 4th Grade</button>
+
+    <button class="grade-btn g5"
+      onclick="selectGrade('5th',this)">🚀 5th Grade</button>
+
+  </nav>
+
+  <!-- SEARCH AND FILTER -->
+
+  <div class="toolbar">
+
+    <input
+      type="search"
+      id="search"
+      placeholder="🔎 Search lessons and resources..."
+      oninput="renderLessons()"
+      aria-label="Search lessons">
+
+    <select id="category"
+      onchange="renderLessons()"
+      aria-label="Filter by category">
+
+      <option value="all">All Categories</option>
+      <option value="Vocabulary">Vocabulary</option>
+      <option value="Grammar">Grammar</option>
+      <option value="Culture">Culture</option>
+      <option value="Games">Games & Activities</option>
+      <option value="Songs">Songs & Videos</option>
+      <option value="Worksheets">Worksheets</option>
+      <option value="Other">Other</option>
+
+    </select>
 
   </div>
 
-  <h2>Technology & Support</h2>
-  <div class="links">
+  <!-- LESSON DISPLAY -->
 
-    <a class="card" href="https://www.google.com">
-      <span>💻</span>
-      <h3>IT Help Desk</h3>
-      <p>Technical support and assistance</p>
-    </a>
+  <section aria-live="polite">
 
-    <a class="card" href="https://www.google.com">
-      <span>📚</span>
-      <h3>Training</h3>
-      <p>Staff learning and development</p>
-    </a>
+    <h2 class="section-title" id="gradeTitle">
+      Pre-K Spanish Lessons
+    </h2>
 
-    <a class="card" href="https://www.google.com">
-      <span>📧</span>
-      <h3>Email</h3>
-      <p>Access your work email</p>
-    </a>
+    <p class="grade-description" id="gradeDescription">
+      Explore Spanish learning resources for Pre-K students.
+    </p>
 
-  </div>
+    <div class="lesson-grid" id="lessonGrid"></div>
 
-</div>
+  </section>
+
+  <!-- FAMILY SECTION -->
+
+  <section class="family">
+
+    <h2>👨‍👩‍👧‍👦 Welcome, Families!</h2>
+
+    <p>
+      Families are important partners in learning!
+      Visit this page to explore Spanish resources
+      and support your child's language learning at home.
+    </p>
+
+    <p>
+      ¡Practiquemos español juntos!
+    </p>
+
+    <!-- Add your family resources link here -->
+
+  </section>
+
+</main>
 
 <footer>
-  Staff Links Portal | © 2026
+
+  <strong>¡Hola! Spanish Learning Hub</strong>
+
+  <br>
+
+  Spanish Curriculum | PK–5
+
+  <br>
+
+  Learning Spanish one word at a time. ❤️
+
 </footer>
 
 <script>
-function searchLinks() {
-  const search = document
-    .getElementById("search")
-    .value.toLowerCase();
 
-  document.querySelectorAll(".card").forEach(card => {
-    card.style.display =
-      card.innerText.toLowerCase().includes(search)
-      ? "block"
-      : "none";
-  });
+/*
+====================================================
+YOUR LESSONS GO HERE!
+
+Add your lessons inside the correct grade below.
+
+Example:
+
+{
+  title: "Greetings in Spanish",
+  category: "Vocabulary",
+  description: "Learn how to say Hola, Buenos días,
+                and ¿Cómo estás?",
+  link: "https://your-resource-link.com"
 }
+
+Replace the example link with your real resource link.
+
+You can add as many lessons as you need.
+====================================================
+*/
+
+const lessons = {
+
+  "PK": [],
+
+  "K": [],
+
+  "1st": [],
+
+  "2nd": [],
+
+  "3rd": [],
+
+  "4th": [],
+
+  "5th": []
+
+};
+
+const gradeNames = {
+  "PK": "Pre-K",
+  "K": "Kindergarten",
+  "1st": "1st Grade",
+  "2nd": "2nd Grade",
+  "3rd": "3rd Grade",
+  "4th": "4th Grade",
+  "5th": "5th Grade"
+};
+
+const gradeDescriptions = {
+  "PK": "Explore Spanish learning resources for Pre-K students.",
+  "K": "Explore Spanish lessons and activities for Kindergarten.",
+  "1st": "Discover Spanish vocabulary, lessons, and activities for 1st Grade.",
+  "2nd": "Explore Spanish lessons and learning resources for 2nd Grade.",
+  "3rd": "Practice Spanish language skills with 3rd Grade resources.",
+  "4th": "Discover Spanish language and culture with 4th Grade resources.",
+  "5th": "Explore Spanish lessons and activities for 5th Grade."
+};
+
+let currentGrade = "PK";
+
+function selectGrade(grade, button) {
+
+  currentGrade = grade;
+
+  document.querySelectorAll(".grade-btn")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  document.getElementById("gradeTitle").textContent =
+    gradeNames[grade] + " Spanish Lessons";
+
+  document.getElementById("gradeDescription").textContent =
+    gradeDescriptions[grade];
+
+  renderLessons();
+
+}
+
+function renderLessons() {
+
+  const grid = document.getElementById("lessonGrid");
+
+  const search = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const category = document.getElementById("category").value;
+
+  const filtered = lessons[currentGrade].filter(lesson => {
+
+    const matchesSearch =
+      (lesson.title + " " +
+       lesson.description + " " +
+       lesson.category).toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "all" || lesson.category === category;
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  if (filtered.length === 0) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="emoji">📚</div>
+        <h3>No lessons added yet!</h3>
+        <p>
+          Your ${gradeNames[currentGrade]} lessons
+          will appear here.
+        </p>
+        <p>
+          Add your lessons to the
+          <strong>lessons</strong> section in this
+          website's HTML file.
+        </p>
+      </div>
+    `;
+
+    return;
+
+  }
+
+  grid.innerHTML = filtered.map(lesson => `
+
+    <article class="lesson-card">
+
+      <span class="category">
+        ${escapeHTML(lesson.category)}
+      </span>
+
+      <h3>📖 ${escapeHTML(lesson.title)}</h3>
+
+      <p>${escapeHTML(lesson.description)}</p>
+
+      ${lesson.link ? `
+        <a href="${safeURL(lesson.link)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          Open Lesson →
+        </a>
+      ` : ""}
+
+    </article>
+
+  `).join("");
+
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value, window.location.href);
+    if (url.protocol === "http:" || url.protocol === "https:") {
+      return escapeHTML(url.href);
+    }
+  } catch (error) {}
+  return "#";
+}
+
+// Display the first grade when the website opens.
+renderLessons();
+
 </script>
 
 </body>
