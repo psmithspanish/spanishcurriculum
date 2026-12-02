@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈 Pre-K Interactive Spanish Classroom</title>
+<style>
+  :root {
+    --navy: #174c75;
+    --blue: #2879a8;
+    --orange: #f28c45;
+    --yellow: #ffd166;
+    --green: #56a66a;
+    --pink: #e76f9a;
+    --cream: #fff8ed;
+    --ink: #29384a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', 'Chalkboard SE', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .top-bar {
+    background: linear-gradient(130deg, #174c75, #2879a8);
+    color: white;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .top-bar h1 { margin: 0; font-size: clamp(20px, 4vw, 28px); }
+  .back-btn {
+    background: var(--yellow);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+  .container { max-width: 1050px; margin: auto; padding: 20px 16px 50px; }
+
+  /* Unit Tabs */
+  .unit-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .unit-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 14px 10px;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transition: transform 0.15s;
+  }
+  .unit-btn:hover { transform: translateY(-2px); }
+  .unit-btn.active { outline: 4px solid var(--ink); transform: scale(1.03); }
+
+  /* Card Grid */
+  .lesson-header {
+    background: white;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
+    border-left: 8px solid var(--orange);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .lesson-header h2 { margin: 0 0 6px; color: var(--navy); font-size: 24px; }
+  .lesson-header p { margin: 0; color: #5b6b7d; font-size: 16px; }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .vocab-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid #eef2f6;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    transition: transform 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .vocab-card:hover { transform: translateY(-4px); border-color: var(--blue); }
+  .vocab-card:active { transform: scale(0.96); }
+  .vocab-emoji { font-size: 54px; display: block; margin-bottom: 8px; }
+  .vocab-es { font-size: 21px; font-weight: bold; color: var(--navy); margin: 4px 0; }
+  .vocab-en { font-size: 14px; color: #697789; }
+  .speak-pill {
+    display: inline-block;
+    margin-top: 10px;
+    background: #e6f4ff;
+    color: var(--navy);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  /* Interactive Game Box */
+  .game-box {
+    background: #eef8f0;
+    border: 3px dashed var(--green);
+    border-radius: 22px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .game-box h3 { margin: 0 0 8px; color: #236335; font-size: 22px; }
+  .game-prompt { font-size: 20px; font-weight: bold; color: var(--navy); margin: 12px 0; }
+  .game-choices {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .choice-btn {
+    background: white;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 16px 22px;
+    font-size: 36px;
+    cursor: pointer;
+    min-width: 110px;
+    transition: transform 0.15s;
+  }
+  .choice-btn span { display: block; font-size: 14px; font-weight: bold; color: var(--ink); margin-top: 4px; }
+  .choice-btn:hover { transform: scale(1.06); border-color: var(--blue); }
+  .feedback { font-size: 20px; font-weight: bold; margin-top: 14px; min-height: 28px; }
+
+  /* Snowman Builder */
+  .snowman-stage {
+    background: linear-gradient(#d8f1ff, #ffffff);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    border: 3px solid #bae6fd;
+  }
+  .snowman-parts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .part-btn {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Video Links */
+  .video-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .video-link {
+    background: #ff4d4d;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>🌈 Pre-K Interactive Spanish Classroom</h1>
+  <a href="index.html" class="back-btn">← Back to Main Hub</a>
+</header>
+
+<main class="container">
+  <nav class="unit-nav" id="unitNav"></nav>
+  <div id="classroomStage"></div>
+</main>
+
+<script>
+// Spanish Text-to-Speech Helper
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const msg = new SpeechSynthesisUtterance(text);
+  msg.lang = 'es-MX';
+  msg.rate = 0.85;
+  window.speechSynthesis.speak(msg);
+}
+
+const units = [
+  {
+    id: 'greetings',
+    label: '👋 Saludos',
+    color: '#e76f51',
+    title: 'Unit 1: Saludos y Nombres (Greetings & Names)',
+    subtitle: 'Tap any card to listen and repeat with Juan the Puppet!',
+    cards: [
+      { emoji: '👋', es: '¡Hola!', en: 'Hello!' },
+      { emoji: '☀️', es: '¡Buenos días!', en: 'Good morning!' },
+      { emoji: '🧸', es: '¿Cómo te llamas?', en: 'What is your name?' },
+      { emoji: '🙋', es: 'Me llamo...', en: 'My name is...' },
+      { emoji: '🚀', es: '¡Buenos días astronautas!', en: 'Good morning astronauts!' },
+      { emoji: '✌️', es: '¡Adiós!', en: 'Goodbye!' }
+    ],
+    videos: [
+      { title: '🎵 Hola Song (Calisco)', url: 'https://www.youtube.com/watch?v=4deUxsQOGps' },
+      { title: '🎵 Buenos Días Song', url: 'https://www.youtube.com/watch?v=WdQ-alL8S7k' },
+      { title: '🎵 ¿Cómo te llamas?', url: 'https://www.youtube.com/watch?v=k8vSKZl7Nd8' }
+    ]
+  },
+  {
+    id: 'colors',
+    label: '🎨 Colores',
+    color: '#e9a23b',
+    title: 'Unit 2: Los Colores (Colors)',
+    subtitle: 'Click each color splash to hear its Spanish name, then play the Apple Color Game!',
+    cards: [
+      { emoji: '🍎', es: 'Rojo', en: 'Red (La manzana es roja)' },
+      { emoji: '🐳', es: 'Azul', en: 'Blue' },
+      { emoji: '🍌', es: 'Amarillo', en: 'Yellow' },
+      { emoji: '🐸', es: 'Verde', en: 'Green' },
+      { emoji: '🍊', es: 'Anaranjado', en: 'Orange' },
+      { emoji: '🐻', es: 'Café', en: 'Brown' },
+      { emoji: '⛄', es: 'Blanco', en: 'White' },
+      { emoji: '🐈‍⬛', es: 'Negro', en: 'Black' }
+    ],
+    videos: [
+      { title: '🎵 Canción de los Colores', url: 'https://www.youtube.com/watch?v=zpLQSdu4V94' }
+    ]
+  },
+  {
+    id: 'numbers',
+    label: '🐘 Números',
+    color: '#42a5a5',
+    title: 'Unit 3: Los Números 1–10 (Un Elefante)',
+    subtitle: 'Tap each number to count elephants and apples in Spanish!',
+    cards: [
+      { emoji: '1️⃣🐘', es: 'Uno — Un elefante', en: 'One elephant' },
+      { emoji: '2️⃣🐘', es: 'Dos — Dos elefantes', en: 'Two elephants' },
+      { emoji: '3️⃣🐘', es: 'Tres — Tres elefantes', en: 'Three elephants' },
+      { emoji: '4️⃣🐘', es: 'Cuatro — Cuatro elefantes', en: 'Four elephants' },
+      { emoji: '5️⃣🐘', es: 'Cinco — Cinco elefantes', en: 'Five elephants' },
+      { emoji: '6️⃣🍎', es: 'Seis — Seis manzanas', en: 'Six apples' },
+      { emoji: '7️⃣🍎', es: 'Siete — Siete manzanas', en: 'Seven apples' },
+      { emoji: '8️⃣🍎', es: 'Ocho — Ocho manzanas', en: 'Eight apples' },
+      { emoji: '9️⃣🍎', es: 'Nueve — Nueve manzanas', en: 'Nine apples' },
+      { emoji: '🔟🍎', es: 'Diez — Diez manzanas', en: 'Ten apples' }
+    ],
+    videos: [
+      { title: '🐘 Un Elefante Se Balanceaba', url: 'https://www.youtube.com/watch?v=950AAFXgivk' },
+      { title: '🍎 Diez Manzanas en la Cabeza', url: 'https://www.youtube.com/watch?v=qM9mE8tU5XE' }
+    ]
+  },
+  {
+    id: 'snowman',
+    label: '⛄ Hombre de Nieve',
+    color: '#3286b8',
+    title: 'Unit 4: El Hombre de Nieve (Snowman & Face)',
+    subtitle: 'Tap the vocabulary cards, then build your own Hombre de Nieve!',
+    cards: [
+      { emoji: '⛄', es: 'El hombre de nieve', en: 'The snowman' },
+      { emoji: '👀', es: 'Los ojos', en: 'The eyes (dos ojos)' },
+      { emoji: '🥕', es: 'La nariz', en: 'The nose (una nariz)' },
+      { emoji: '👄', es: 'La boca', en: 'The mouth (una boca)' },
+      { emoji: '🎩', es: 'El sombrero', en: 'The hat (un sombrero)' }
+    ],
+    snowmanBuilder: true,
+    videos: [
+      { title: '⛄ Canción Hombre de Nieve', url: 'https://www.youtube.com/watch?v=8sESUMaLl2o' }
+    ]
+  },
+  {
+    id: 'shapes',
+    label: '🔺 Formas',
+    color: '#7c83d5',
+    title: 'Unit 5: Las Formas (Shapes)',
+    subtitle: 'Tap each shape to listen in Spanish!',
+    cards: [
+      { emoji: '🔴', es: 'Círculo', en: 'Circle' },
+      { emoji: '🟦', es: 'Cuadrado', en: 'Square' },
+      { emoji: '🔺', es: 'Triángulo', en: 'Triangle' },
+      { emoji: '▬', es: 'Rectángulo', en: 'Rectangle' }
+    ],
+    videos: [
+      { title: '🎵 Canción de las Formas', url: 'https://www.youtube.com/watch?v=JsbeyIHiGT4&t=164s' }
+    ]
+  },
+  {
+    id: 'alphabet',
+    label: '🔤 Alfabeto',
+    color: '#e76f9a',
+    title: 'Unit 6: El Alfabeto Español (A–Z)',
+    subtitle: 'Click any letter to hear its Spanish letter sound!',
+    alphabet: ['A','B','C','CH','D','E','F','G','H','I','J','K','L','LL','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'],
+    videos: [
+      { title: '🔤 El Abecedario Español', url: 'https://www.youtube.com/watch?v=zpLQSdu4V94' }
+    ]
+  },
+  {
+    id: 'songs',
+    label: '🍫 Canciones',
+    color: '#56a66a',
+    title: 'Unit 7: Rimas y Canciones (Songs & Rhymes)',
+    subtitle: 'Tap each line to chant together in Spanish!',
+    cards: [
+      { emoji: '🍫', es: 'Uno, dos, tres — ¡CHO!', en: '1, 2, 3 — CHO!' },
+      { emoji: '🍫', es: 'Uno, dos, tres — ¡CO!', en: '1, 2, 3 — CO!' },
+      { emoji: '🍫', es: 'Uno, dos, tres — ¡LA!', en: '1, 2, 3 — LA!' },
+      { emoji: '🍫', es: 'Uno, dos, tres — ¡TE!', en: '1, 2, 3 — TE!' },
+      { emoji: '🥣', es: '¡Bate, bate chocolate!', en: 'Stir, stir the chocolate!' },
+      { emoji: '🌧️', es: 'Que llueva, que llueva, los pajaritos cantan', en: 'Let it rain, the little birds sing' },
+      { emoji: '🏠', es: 'Mi casa es tu casa', en: 'My house is your house' }
+    ],
+    videos: [
+      { title: '🏠 Mi Casa Es Tu Casa', url: 'https://www.youtube.com/watch?v=EzY2qqpYQjA' },
+      { title: '🌧️ Que Llueva, Que Llueva', url: 'https://www.youtube.com/watch?v=x-GCa05a_mA' }
+    ]
+  }
+];
+
+let activeUnit = units[0];
+let quizTarget = null;
+let snowmanState = { eyes: false, nose: false, mouth: false, hat: false };
+
+function renderNav() {
+  const nav = document.getElementById('unitNav');
+  nav.innerHTML = units.map(u => `
+    <button class="unit-btn ${u.id === activeUnit.id ? 'active' : ''}"
+      style="background:${u.color}"
+      onclick="selectUnit('${u.id}')">${u.label}</button>
+  `).join('');
+}
+
+function selectUnit(id) {
+  activeUnit = units.find(u => u.id === id);
+  renderNav();
+  renderStage();
+}
+
+function renderStage() {
+  const stage = document.getElementById('classroomStage');
+  let content = `
+    <div class="lesson-header" style="border-left-color:${activeUnit.color}">
+      <h2>${activeUnit.title}</h2>
+      <p>${activeUnit.subtitle}</p>
+    </div>
+  `;
+
+  if (activeUnit.alphabet) {
+    content += `<div class="vocab-grid" style="grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));">
+      ${activeUnit.alphabet.map(letter => `
+        <div class="vocab-card" onclick="speak('${letter.toLowerCase()}')">
+          <div class="vocab-es" style="font-size:32px">${letter}</div>
+          <span class="speak-pill">🔊</span>
+        </div>
+      `).join('')}
+    </div>`;
+  } else {
+    content += `<div class="vocab-grid">
+      ${activeUnit.cards.map(c => `
+        <div class="vocab-card" onclick="speak('${c.es.replace(/'/g, "\\'")}')">
+          <span class="vocab-emoji">${c.emoji}</span>
+          <div class="vocab-es">${c.es}</div>
+          <div class="vocab-en">${c.en}</div>
+          <span class="speak-pill">🔊 Escuchar</span>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  // Snowman interactive builder for Unit 4
+  if (activeUnit.snowmanBuilder) {
+    content += `
+      <div class="snowman-stage">
+        <h3>⛄ Build El Hombre de Nieve!</h3>
+        <div style="font-size:28px; line-height:1.3; margin:10px 0;">
+          <div>${snowmanState.hat ? '🎩' : '⬜'}</div>
+          <div>${snowmanState.eyes ? '👀' : '⚪'}</div>
+          <div>${snowmanState.nose ? '🥕' : '⚪'}</div>
+          <div>${snowmanState.mouth ? '👄' : '⚪'}</div>
+          <div>⚪⚪</div>
+        </div>
+        <div class="snowman-parts">
+          <button class="part-btn" onclick="togglePart('eyes','Los ojos')">+ Los ojos 👀</button>
+          <button class="part-btn" onclick="togglePart('nose','La nariz')">+ La nariz 🥕</button>
+          <button class="part-btn" onclick="togglePart('mouth','La boca')">+ La boca 👄</button>
+          <button class="part-btn" onclick="togglePart('hat','El sombrero')">+ El sombrero 🎩</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Interactive Listening Game for any unit with cards
+  if (activeUnit.cards && activeUnit.cards.length >= 3) {
+    quizTarget = activeUnit.cards[Math.floor(Math.random() * activeUnit.cards.length)];
+    const choices = [...activeUnit.cards].sort(() => 0.5 - Math.random()).slice(0, 3);
+    if (!choices.includes(quizTarget)) choices[0] = quizTarget;
+    choices.sort(() => 0.5 - Math.random());
+
+    content += `
+      <div class="game-box">
+        <h3>🎮 ¡A Jugar! (Listen & Find Game)</h3>
+        <button class="part-btn" style="background:#2879a8; font-size:18px;" onclick="speak('${quizTarget.es.replace(/'/g, "\\'")}')">
+          🔊 Hear the Spanish Word Again
+        </button>
+        <div class="game-prompt">Find: "${quizTarget.es}"</div>
+        <div class="game-choices">
+          ${choices.map(ch => `
+            <button class="choice-btn" onclick="checkAnswer('${ch.es.replace(/'/g, "\\'")}')">
+              ${ch.emoji}
+              <span>${ch.en}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="feedback" id="gameFeedback"></div>
+      </div>
+    `;
+  }
+
+  if (activeUnit.videos) {
+    content += `<div class="video-bar">
+      ${activeUnit.videos.map(v => `<a class="video-link" href="${v.url}" target="_blank" rel="noopener">${v.title} ↗</a>`).join('')}
+    </div>`;
+  }
+
+  stage.innerHTML = content;
+}
+
+function togglePart(part, word) {
+  snowmanState[part] = !snowmanState[part];
+  speak(word);
+  renderStage();
+}
+
+function checkAnswer(selected) {
+  const fb = document.getElementById('gameFeedback');
+  if (selected === quizTarget.es) {
+    fb.style.color = '#236335';
+    fb.textContent = '🎉 ¡Muy bien! ¡Excelente!';
+    speak('¡Muy bien!');
+    setTimeout(renderStage, 1300);
+  } else {
+    fb.style.color = '#c0392b';
+    fb.textContent = '🤔 ¡Inténtalo otra vez! (Try again!)';
+    speak('Inténtalo otra vez');
+  }
+}
+
+renderNav();
+renderStage();
+</script>
+</body>
+</html>
