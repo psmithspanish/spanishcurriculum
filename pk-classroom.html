@@ -55,7 +55,7 @@
     border: none;
     border-radius: 16px;
     padding: 14px 10px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: bold;
     color: white;
     cursor: pointer;
@@ -78,7 +78,7 @@
   .lesson-header p { margin: 0; color: #5b6b7d; font-size: 16px; }
 
   /* Interactive Slide Viewer */
-  .slide-deck {
+  .slide-deck, .showcase-card {
     background: white;
     border-radius: 24px;
     padding: 28px 24px;
@@ -92,7 +92,7 @@
     align-items: center;
     margin-bottom: 16px;
     font-weight: bold;
-    color: var(--muted);
+    color: #64748b;
   }
   .slide-body {
     display: flex;
@@ -105,7 +105,7 @@
   }
   .slide-text-side { flex: 1; min-width: 250px; }
   .slide-big-line {
-    font-size: clamp(28px, 5vw, 44px);
+    font-size: clamp(26px, 4.5vw, 42px);
     font-weight: bold;
     color: var(--navy);
     margin: 14px 0;
@@ -120,15 +120,8 @@
     gap: 10px;
   }
   .slide-big-line:hover { background: #e0f2fe; transform: scale(1.01); }
-  .slide-art-side {
-    text-align: center;
-    min-width: 200px;
-  }
-  .slide-character {
-    font-size: 120px;
-    line-height: 1.1;
-    display: block;
-  }
+  .slide-art-side { text-align: center; min-width: 200px; }
+  .slide-character { font-size: 115px; line-height: 1.1; display: block; }
   .name-practice {
     margin-top: 16px;
     background: #fffbeb;
@@ -168,6 +161,97 @@
   }
   .nav-arrow:disabled { background: #cbd5e1; cursor: not-allowed; }
 
+  /* Student Work Showcase */
+  .student-work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    align-items: center;
+  }
+  .work-photo {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 20px;
+    border: 5px solid var(--yellow);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    display: block;
+    margin: auto;
+  }
+  .work-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* Interactive Drawing Worksheet */
+  .worksheet-paper {
+    background: white;
+    border: 4px solid #cbd5e1;
+    border-radius: 24px;
+    padding: 24px;
+    max-width: 720px;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  .crayon-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .crayon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .crayon-btn.selected { transform: scale(1.22); outline: 3px solid var(--ink); }
+  #drawCanvas {
+    border: 4px solid #94a3b8;
+    border-radius: 28px;
+    background: #ffffff;
+    touch-action: none;
+    cursor: crosshair;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 16px;
+  }
+  .worksheet-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--navy);
+    margin: 14px 0;
+  }
+  .worksheet-line input {
+    border: none;
+    border-bottom: 4px solid var(--navy);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: bold;
+    color: #e76f51;
+    text-align: center;
+    width: 240px;
+    background: #fffbeb;
+    border-radius: 8px 8px 0 0;
+    padding: 4px 10px;
+  }
+
   /* Card Grid */
   .vocab-grid {
     display: grid;
@@ -187,7 +271,6 @@
     user-select: none;
   }
   .vocab-card:hover { transform: translateY(-4px); border-color: var(--blue); }
-  .vocab-card:active { transform: scale(0.96); }
   .vocab-emoji { font-size: 54px; display: block; margin-bottom: 8px; }
   .vocab-es { font-size: 21px; font-weight: bold; color: var(--navy); margin: 4px 0; }
   .vocab-en { font-size: 14px; color: #697789; }
@@ -271,6 +354,11 @@
     font-weight: bold;
     font-size: 14px;
   }
+  @media print {
+    .top-bar, .unit-nav, .lesson-header, .crayon-bar, .no-print { display: none !important; }
+    body { background: white; }
+    .worksheet-paper { border: none; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
@@ -321,6 +409,22 @@ const units = [
     title: 'Interactive Class Slides (Diapositivas)',
     subtitle: 'Tap any Spanish sentence on the slide to hear it spoken out loud!',
     isSlideDeck: true
+  },
+  {
+    id: 'worksheet',
+    label: '✏️ Worksheet',
+    color: '#f59e0b',
+    title: 'Interactive Worksheet: ¿Cómo te llamas?',
+    subtitle: 'Draw a picture of yourself in the box, write your name, and listen in Spanish!',
+    isWorksheet: true
+  },
+  {
+    id: 'studentwork',
+    label: '👑 Student Work',
+    color: '#9b5de5',
+    title: 'Sample of Student Work (Trabajo de los Estudiantes)',
+    subtitle: 'Look at our Pre-K Spanish crowns and classroom projects!',
+    isStudentWork: true
   },
   {
     id: 'greetings',
@@ -456,6 +560,7 @@ let activeUnit = units[0];
 let currentSlideIndex = 0;
 let quizTarget = null;
 let snowmanState = { eyes: false, nose: false, mouth: false, hat: false };
+let brushColor = '#e76f51';
 
 function renderNav() {
   const nav = document.getElementById('unitNav');
@@ -477,10 +582,68 @@ function changeSlide(delta) {
   renderStage();
 }
 
-function speakStudentName() {
-  const input = document.getElementById('studentNameInput');
+function speakStudentName(inputId) {
+  const input = document.getElementById(inputId);
   const name = input && input.value.trim() ? input.value.trim() : 'amigo';
   speak('Me llamo ' + name);
+}
+
+function setupCanvas() {
+  const canvas = document.getElementById('drawCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  let drawing = false;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (canvas.width / rect.width),
+      y: (clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function start(e) {
+    drawing = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+  }
+
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.strokeStyle = brushColor;
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  }
+
+  function stop() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', stop);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', stop);
+}
+
+function setBrush(color, btn) {
+  brushColor = color;
+  document.querySelectorAll('.crayon-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+}
+
+function clearCanvas() {
+  const canvas = document.getElementById('drawCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
 function renderStage() {
@@ -492,6 +655,7 @@ function renderStage() {
     </div>
   `;
 
+  // 1. SLIDE DECK
   if (activeUnit.isSlideDeck) {
     const slide = classroomSlides[currentSlideIndex];
     content += `
@@ -514,7 +678,7 @@ function renderStage() {
             ${slide.hasNameInput ? `
               <div class="name-practice">
                 <input type="text" id="studentNameInput" placeholder="Type your name here...">
-                <button class="part-btn" style="background:#e76f51;" onclick="speakStudentName()">
+                <button class="part-btn" style="background:#e76f51;" onclick="speakStudentName('studentNameInput')">
                   🔊 Say "Me llamo..."
                 </button>
               </div>
@@ -540,6 +704,94 @@ function renderStage() {
     return;
   }
 
+  // 2. INTERACTIVE WORKSHEET ("¿Cómo te llamas?")
+  if (activeUnit.isWorksheet) {
+    const colors = [
+      { hex: '#e76f51', name: 'Rojo' },
+      { hex: '#2879a8', name: 'Azul' },
+      { hex: '#f59e0b', name: 'Amarillo' },
+      { hex: '#56a66a', name: 'Verde' },
+      { hex: '#9b5de5', name: 'Morado' },
+      { hex: '#8d5524', name: 'Café' },
+      { hex: '#29384a', name: 'Negro' }
+    ];
+    content += `
+      <div class="worksheet-paper">
+        <div class="crayon-bar">
+          <span style="font-weight:bold; color:var(--navy);">🖍️ Pick a Crayon:</span>
+          ${colors.map((c, idx) => `
+            <button class="crayon-btn ${idx === 0 ? 'selected' : ''}"
+              style="background:${c.hex}"
+              title="${c.name}"
+              onclick="setBrush('${c.hex}', this); speak('${c.name}')"></button>
+          `).join('')}
+          <button class="part-btn" style="background:#64748b;" onclick="clearCanvas()">🧹 Clear Drawing</button>
+        </div>
+
+        <canvas id="drawCanvas" width="460" height="320"></canvas>
+
+        <p style="font-size:18px; color:#475569; margin:8px 0;">
+          Draw a picture of yourself and write your name.
+        </p>
+
+        <div class="worksheet-line" style="cursor:pointer;" onclick="speak('¿Cómo te llamas?')">
+          <span>¿Cómo te llamas?</span>
+          <span style="font-size:22px;">🔊</span>
+        </div>
+
+        <div class="worksheet-line">
+          <span>Me llamo</span>
+          <input type="text" id="worksheetNameInput" placeholder="Your name...">
+        </div>
+
+        <div class="no-print" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:18px;">
+          <button class="part-btn" style="background:#e76f51; font-size:17px;" onclick="speakStudentName('worksheetNameInput')">
+            🔊 Read My Sentence in Spanish!
+          </button>
+          <button class="part-btn" style="background:#2879a8; font-size:17px;" onclick="window.print()">
+            🖨️ Print Worksheet
+          </button>
+        </div>
+      </div>
+    `;
+    stage.innerHTML = content;
+    setupCanvas();
+    return;
+  }
+
+  // 3. STUDENT WORK SHOWCASE ("Me llamo Ava")
+  if (activeUnit.isStudentWork) {
+    content += `
+      <div class="showcase-card">
+        <div class="student-work-grid">
+          <div>
+            <img src="ava-crown.png" alt="Me llamo Ava - Pre-K Student Crown" class="work-photo">
+          </div>
+          <div>
+            <span class="work-badge">⭐ PK Student Work Sample</span>
+            <h3 style="font-size:28px; color:var(--navy); margin:8px 0;">"Me llamo Ava" 👑</h3>
+            <p style="font-size:17px; line-height:1.6; color:#475569;">
+              In Pre-K, students color their school crown, trace their name, and introduce themselves to the class in Spanish!
+            </p>
+            <div class="slide-big-line" onclick="speak('¡Hola! Me llamo Ava. ¿Cómo te llamas?')">
+              <div>
+                <div style="font-size:24px;">"¡Hola! Me llamo Ava."</div>
+                <div style="font-size:14px; font-weight:normal; color:#64748b;">Hello! My name is Ava.</div>
+              </div>
+              <span style="font-size:28px;">🔊</span>
+            </div>
+            <button class="part-btn" style="background:#ff7b54; margin-top:10px;" onclick="selectUnit('worksheet')">
+              ✏️ Make Your Own "Me llamo..." Worksheet →
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    stage.innerHTML = content;
+    return;
+  }
+
+  // 4. ALPHABET & VOCABULARY UNITS
   if (activeUnit.alphabet) {
     content += `<div class="vocab-grid" style="grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));">
       ${activeUnit.alphabet.map(letter => `
