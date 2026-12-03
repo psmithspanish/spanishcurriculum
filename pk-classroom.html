@@ -161,6 +161,155 @@
   }
   .nav-arrow:disabled { background: #cbd5e1; cursor: not-allowed; }
 
+  /* Hola / Adios Hands Slide */
+  .hands-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+  }
+  .hand-card {
+    background: #fff8ed;
+    border: 4px dashed #94a3b8;
+    border-radius: 28px;
+    padding: 24px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+    min-width: 220px;
+  }
+  .hand-card:hover { transform: scale(1.05); border-color: var(--orange); }
+  .hand-icon { font-size: 110px; display: block; line-height: 1.1; }
+  .hand-trace-word {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--navy);
+    border-bottom: 3px dotted #64748b;
+    display: inline-block;
+    margin-top: 10px;
+    padding: 0 10px;
+  }
+
+  /* H-O-L-A Spelling Slide */
+  .hola-letters-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .hola-tile {
+    background: #fef3c7;
+    border: 4px solid #f59e0b;
+    border-radius: 22px;
+    width: 110px;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: bold;
+    color: var(--navy);
+    cursor: pointer;
+    box-shadow: 0 6px 0 #d97706;
+    transition: transform 0.12s;
+  }
+  .hola-tile:active { transform: translateY(4px); box-shadow: 0 2px 0 #d97706; }
+  .hola-dash { font-size: 48px; font-weight: bold; color: #94a3b8; }
+
+  /* Spanish Alphabet Bingo Board */
+  .bingo-wrapper {
+    background: white;
+    border: 5px dashed #2879a8;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+  }
+  .bingo-banner {
+    background: #b91c1c;
+    color: white;
+    text-align: center;
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .bingo-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 14px;
+  }
+  .bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 650px) {
+    .bingo-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .bingo-cell {
+    position: relative;
+    background: #ffffff;
+    border: 3px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 6px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .bingo-cell:hover { transform: scale(1.04); border-color: #2879a8; }
+  .bingo-cell.special-letter {
+    border: 4px solid #1e293b;
+    border-radius: 50%;
+    background: #fefce8;
+  }
+  .bingo-letter {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: bold;
+    color: #2563eb;
+    line-height: 1.1;
+  }
+  .bingo-phonetic {
+    font-size: 13px;
+    font-weight: bold;
+    color: #dc2626;
+    margin-top: 4px;
+  }
+  .red-chip {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff4d4d, #dc2626 70%, #991b1b);
+    border: 3px solid rgba(255,255,255,0.85);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    opacity: 0.88;
+    pointer-events: none;
+    animation: popIn 0.18s ease-out;
+  }
+  @keyframes popIn {
+    0% { transform: translate(-50%, -50%) scale(0.3); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+  }
+
   /* Student Work Showcase */
   .student-work-grid {
     display: grid;
@@ -384,10 +533,11 @@ function speak(text) {
 }
 
 // ==========================================
-// YOUR INTERACTIVE SLIDES (Add new ones here!)
+// YOUR INTERACTIVE SLIDES
 // ==========================================
 const classroomSlides = [
   {
+    type: "standard",
     title: "Slide 1: ¿Cómo te llamas?",
     lines: [
       { es: "¿Cómo te llamas?", en: "What is your name?" },
@@ -398,7 +548,55 @@ const classroomSlides = [
     hasNameInput: true,
     videoTitle: "🎵 Watch & Sing: ¿Cómo te llamas?",
     videoUrl: "https://www.youtube.com/watch?v=ZJUB8WrTzd0"
+  },
+  {
+    type: "hands",
+    title: "Slide 2: Hola & Adiós Hands Craft",
+    subtitle: "Tap each hand to say Hola and Adiós in Spanish!",
+    videoTitle: "🎵 Sing Along: Hola y Adiós",
+    videoUrl: "https://www.youtube.com/watch?v=4deUxsQOGps"
+  },
+  {
+    type: "holaSpell",
+    title: "Slide 3: H - O - L - A (Spell & Chant!)",
+    subtitle: "Tap each letter to spell H-O-L-A in Spanish, then tap the big button to say ¡Hola!",
+    videoTitle: "🎵 H-O-L-A Sing-Along Song",
+    videoUrl: "https://www.youtube.com/watch?v=WdQ-alL8S7k"
   }
+];
+
+// Spanish Alphabet Bingo Data (matching your chart!)
+const alphabetBingoData = [
+  { letter: 'A', sound: '“Ah”', speakAs: 'a' },
+  { letter: 'B', sound: '“Beh”', speakAs: 'be' },
+  { letter: 'C', sound: '“Ce”', speakAs: 'ce' },
+  { letter: 'CH', sound: '“Che”', speakAs: 'che', special: true },
+  { letter: 'D', sound: '“Deh”', speakAs: 'de' },
+  { letter: 'E', sound: '“Eh”', speakAs: 'e' },
+  { letter: 'F', sound: '“Efe”', speakAs: 'efe' },
+  { letter: 'G', sound: '“Heh”', speakAs: 'ge' },
+  { letter: 'H', sound: '“Ah-chay”', speakAs: 'hache' },
+  { letter: 'I', sound: '“EE”', speakAs: 'i' },
+  { letter: 'J', sound: '“Hota”', speakAs: 'jota' },
+  { letter: 'K', sound: '“Kah”', speakAs: 'ka' },
+  { letter: 'L', sound: '“El-ay”', speakAs: 'ele' },
+  { letter: 'LL', sound: '“Ey-ay”', speakAs: 'elle', special: true },
+  { letter: 'M', sound: '“Em-ay”', speakAs: 'eme' },
+  { letter: 'N', sound: '“En-ay”', speakAs: 'ene' },
+  { letter: 'Ñ', sound: '“En-yay”', speakAs: 'eñe', special: true },
+  { letter: 'O', sound: '“Oh”', speakAs: 'o' },
+  { letter: 'P', sound: '“Peh”', speakAs: 'pe' },
+  { letter: 'Q', sound: '“Cu”', speakAs: 'cu' },
+  { letter: 'R', sound: '“Er-ay”', speakAs: 'ere' },
+  { letter: 'RR', sound: '“ERR-ay”', speakAs: 'erre', special: true },
+  { letter: 'S', sound: '“Es-ay”', speakAs: 'ese' },
+  { letter: 'T', sound: '“Teh”', speakAs: 'te' },
+  { letter: 'U', sound: '“Ooh”', speakAs: 'u' },
+  { letter: 'V', sound: '“Veh”', speakAs: 'uve' },
+  { letter: 'W', sound: '“Doble-Veh”', speakAs: 'doble ve' },
+  { letter: 'X', sound: '“Equis”', speakAs: 'equis' },
+  { letter: 'Y', sound: '“Igriega”', speakAs: 'i griega' },
+  { letter: 'Z', sound: '“Zeta”', speakAs: 'zeta' }
 ];
 
 const units = [
@@ -407,8 +605,16 @@ const units = [
     label: '🖼️ Slides',
     color: '#ff7b54',
     title: 'Interactive Class Slides (Diapositivas)',
-    subtitle: 'Tap any Spanish sentence on the slide to hear it spoken out loud!',
+    subtitle: 'Tap any word, hand, or letter on the slide to hear it spoken out loud!',
     isSlideDeck: true
+  },
+  {
+    id: 'alphabet',
+    label: '🔴 Alfabeto Bingo',
+    color: '#e76f9a',
+    title: 'El Alfabeto Español — Interactive Red Chip Bingo!',
+    subtitle: 'Click any letter to place or remove a red Bingo chip 🔴 and hear its Spanish sound!',
+    isAlphabetBingo: true
   },
   {
     id: 'worksheet',
@@ -524,17 +730,6 @@ const units = [
     ]
   },
   {
-    id: 'alphabet',
-    label: '🔤 Alfabeto',
-    color: '#e76f9a',
-    title: 'Unit 6: El Alfabeto Español (A–Z)',
-    subtitle: 'Click any letter to hear its Spanish letter sound!',
-    alphabet: ['A','B','C','CH','D','E','F','G','H','I','J','K','L','LL','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'],
-    videos: [
-      { title: '🔤 El Abecedario Español', url: 'https://www.youtube.com/watch?v=zpLQSdu4V94' }
-    ]
-  },
-  {
     id: 'songs',
     label: '🍫 Canciones',
     color: '#56a66a',
@@ -558,6 +753,8 @@ const units = [
 
 let activeUnit = units[0];
 let currentSlideIndex = 0;
+let bingoChips = new Set();
+let bingoCalledLetter = null;
 let quizTarget = null;
 let snowmanState = { eyes: false, nose: false, mouth: false, hat: false };
 let brushColor = '#e76f51';
@@ -586,6 +783,30 @@ function speakStudentName(inputId) {
   const input = document.getElementById(inputId);
   const name = input && input.value.trim() ? input.value.trim() : 'amigo';
   speak('Me llamo ' + name);
+}
+
+// Alphabet Bingo Controls
+function toggleBingoChip(letter, speakAs) {
+  if (bingoChips.has(letter)) {
+    bingoChips.delete(letter);
+  } else {
+    bingoChips.add(letter);
+    speak(speakAs);
+  }
+  renderStage();
+}
+
+function clearBingoChips() {
+  bingoChips.clear();
+  bingoCalledLetter = null;
+  renderStage();
+}
+
+function callRandomBingoLetter() {
+  const randomItem = alphabetBingoData[Math.floor(Math.random() * alphabetBingoData.length)];
+  bingoCalledLetter = randomItem;
+  speak(randomItem.speakAs);
+  renderStage();
 }
 
 function setupCanvas() {
@@ -655,15 +876,53 @@ function renderStage() {
     </div>
   `;
 
-  // 1. SLIDE DECK
+  // 1. SLIDE DECK (Slide 1: ¿Cómo te llamas?, Slide 2: Hola/Adiós Hands, Slide 3: H-O-L-A)
   if (activeUnit.isSlideDeck) {
     const slide = classroomSlides[currentSlideIndex];
-    content += `
-      <div class="slide-deck">
-        <div class="slide-top">
-          <span>${slide.title}</span>
-          <span>Slide ${currentSlideIndex + 1} of ${classroomSlides.length}</span>
+    let slideInner = '';
+
+    if (slide.type === 'hands') {
+      slideInner = `
+        <p style="text-align:center; font-size:18px; color:#475569;">${slide.subtitle}</p>
+        <div class="hands-stage">
+          <div class="hand-card" onclick="speak('¡Hola!')">
+            <span class="hand-icon">🖐️</span>
+            <div class="hand-trace-word">Hola</div>
+            <div style="margin-top:8px; color:#2879a8; font-weight:bold;">🔊 Tap to say Hola!</div>
+          </div>
+          <div class="hand-card" onclick="speak('¡Adiós!')">
+            <span class="hand-icon">✋</span>
+            <div class="hand-trace-word">Adiós</div>
+            <div style="margin-top:8px; color:#2879a8; font-weight:bold;">🔊 Tap to say Adiós!</div>
+          </div>
         </div>
+      `;
+    } else if (slide.type === 'holaSpell') {
+      const letters = [
+        { char: 'H', speakAs: 'hache' },
+        { char: 'O', speakAs: 'o' },
+        { char: 'L', speakAs: 'ele' },
+        { char: 'A', speakAs: 'a' }
+      ];
+      slideInner = `
+        <p style="text-align:center; font-size:18px; color:#475569;">${slide.subtitle}</p>
+        <div class="hola-letters-row">
+          ${letters.map((item, i) => `
+            <div class="hola-tile" onclick="speak('${item.speakAs}')">
+              <span>${item.char}</span>
+              <span style="font-size:16px; color:#d97706;">🔊</span>
+            </div>
+            ${i < letters.length - 1 ? '<span class="hola-dash">-</span>' : ''}
+          `).join('')}
+        </div>
+        <div style="text-align:center; margin-top:16px;">
+          <button class="part-btn" style="background:#e76f51; font-size:24px; padding:14px 28px;" onclick="speak('¡Hola!')">
+            👋 Say the whole word: ¡HOLA! 🔊
+          </button>
+        </div>
+      `;
+    } else {
+      slideInner = `
         <div class="slide-body">
           <div class="slide-text-side">
             ${slide.lines.map(line => `
@@ -689,6 +948,16 @@ function renderStage() {
             <div style="font-weight:bold; color:var(--navy); margin-top:8px;">${slide.caption}</div>
           </div>
         </div>
+      `;
+    }
+
+    content += `
+      <div class="slide-deck">
+        <div class="slide-top">
+          <span>${slide.title}</span>
+          <span>Slide ${currentSlideIndex + 1} of ${classroomSlides.length}</span>
+        </div>
+        ${slideInner}
         ${slide.videoUrl ? `
           <div class="video-bar">
             <a class="video-link" href="${slide.videoUrl}" target="_blank" rel="noopener">${slide.videoTitle} ↗</a>
@@ -704,7 +973,51 @@ function renderStage() {
     return;
   }
 
-  // 2. INTERACTIVE WORKSHEET ("¿Cómo te llamas?")
+  // 2. INTERACTIVE SPANISH ALPHABET BINGO BOARD (With Red Chips & Alphabet Song!)
+  if (activeUnit.isAlphabetBingo) {
+    content += `
+      <div class="bingo-wrapper">
+        <div class="bingo-toolbar">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="part-btn" style="background:#dc2626; font-size:16px;" onclick="callRandomBingoLetter()">
+              🎲 Teacher Caller: Pick a Letter!
+            </button>
+            <button class="part-btn" style="background:#64748b;" onclick="clearBingoChips()">
+              🔄 Clear All Red Chips (${bingoChips.size})
+            </button>
+          </div>
+          ${bingoCalledLetter ? `
+            <div style="font-size:20px; font-weight:bold; color:#b91c1c; background:#fee2e2; padding:8px 16px; border-radius:12px;">
+              🔊 Find Letter: <span style="font-size:26px;">${bingoCalledLetter.letter}</span> (${bingoCalledLetter.sound})
+            </div>
+          ` : `<div style="font-size:15px; color:#475569;">Tap any square to put a 🔴 red chip on it!</div>`}
+        </div>
+
+        <div class="bingo-banner">THE SPANISH ALPHABET</div>
+
+        <div class="bingo-grid">
+          ${alphabetBingoData.map(item => `
+            <div class="bingo-cell ${item.special ? 'special-letter' : ''}"
+                 onclick="toggleBingoChip('${item.letter}', '${item.speakAs}')">
+              <div class="bingo-letter">${item.letter}</div>
+              <div class="bingo-phonetic">${item.sound}</div>
+              ${bingoChips.has(item.letter) ? '<div class="red-chip"></div>' : ''}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="video-bar" style="margin-top:24px;">
+          <a class="video-link" style="font-size:17px; padding:12px 22px;" href="https://www.youtube.com/watch?v=zpLQSdu4V94" target="_blank" rel="noopener">
+            🎵 Play the Spanish Alphabet Song (El Abecedario) ↗
+          </a>
+        </div>
+      </div>
+    `;
+    stage.innerHTML = content;
+    return;
+  }
+
+  // 3. INTERACTIVE WORKSHEET ("¿Cómo te llamas?")
   if (activeUnit.isWorksheet) {
     const colors = [
       { hex: '#e76f51', name: 'Rojo' },
@@ -759,13 +1072,20 @@ function renderStage() {
     return;
   }
 
-  // 3. STUDENT WORK SHOWCASE ("Me llamo Ava")
+  // 4. STUDENT WORK SHOWCASE ("Me llamo Ava")
   if (activeUnit.isStudentWork) {
     content += `
       <div class="showcase-card">
         <div class="student-work-grid">
           <div>
-            <img src="ava-crown.png" alt="Me llamo Ava - Pre-K Student Crown" class="work-photo">
+            <img src="ava-crown.png"
+                 alt="Me llamo Ava - Pre-K Student Crown"
+                 class="work-photo"
+                 onerror="this.style.display='none'; document.getElementById('missingImgNote').style.display='block';">
+            <div id="missingImgNote" style="display:none; background:#fffbeb; border:3px dashed #f59e0b; border-radius:16px; padding:20px; text-align:center;">
+              <div style="font-size:48px;">👑</div>
+              <p style="font-weight:bold; color:#92400e;">Upload <code>ava-crown.png</code> to your GitHub repository to show Ava's crown photo here!</p>
+            </div>
           </div>
           <div>
             <span class="work-badge">⭐ PK Student Work Sample</span>
@@ -791,28 +1111,17 @@ function renderStage() {
     return;
   }
 
-  // 4. ALPHABET & VOCABULARY UNITS
-  if (activeUnit.alphabet) {
-    content += `<div class="vocab-grid" style="grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));">
-      ${activeUnit.alphabet.map(letter => `
-        <div class="vocab-card" onclick="speak('${letter.toLowerCase()}')">
-          <div class="vocab-es" style="font-size:32px">${letter}</div>
-          <span class="speak-pill">🔊</span>
-        </div>
-      `).join('')}
-    </div>`;
-  } else {
-    content += `<div class="vocab-grid">
-      ${activeUnit.cards.map(c => `
-        <div class="vocab-card" onclick="speak('${c.es.replace(/'/g, "\\'")}')">
-          <span class="vocab-emoji">${c.emoji}</span>
-          <div class="vocab-es">${c.es}</div>
-          <div class="vocab-en">${c.en}</div>
-          <span class="speak-pill">🔊 Escuchar</span>
-        </div>
-      `).join('')}
-    </div>`;
-  }
+  // 5. VOCABULARY UNITS
+  content += `<div class="vocab-grid">
+    ${activeUnit.cards.map(c => `
+      <div class="vocab-card" onclick="speak('${c.es.replace(/'/g, "\\'")}')">
+        <span class="vocab-emoji">${c.emoji}</span>
+        <div class="vocab-es">${c.es}</div>
+        <div class="vocab-en">${c.en}</div>
+        <span class="speak-pill">🔊 Escuchar</span>
+      </div>
+    `).join('')}
+  </div>`;
 
   if (activeUnit.snowmanBuilder) {
     content += `
